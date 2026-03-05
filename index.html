@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Quiz ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(135deg,#ffdde1,#ffc2d4,#ff9aad);
+  background-size:400% 400%;
+  animation:gradientShift 10s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+  overflow:hidden;
+}
+
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.card{
+  backdrop-filter:blur(15px);
+  background:rgba(255,255,255,0.3);
+  border:2px solid rgba(255,255,255,0.4);
+  padding:40px 35px;
+  border-radius:30px;
+  max-width:550px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  animation:fadeIn 1s ease;
+  position:relative;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px) scale(0.95);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+h2{
+  font-family:'Pacifico', cursive;
+  font-size:2.3rem;
+  margin-bottom:15px;
+  color:#ff4d6d;
+  text-shadow:2px 2px 8px rgba(255,77,109,0.3);
+}
+
+.progress{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:25px;
+}
+
+.progress-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  transition:all 0.3s;
+}
+
+.progress-dot.active{
+  background:#ff4d6d;
+  transform:scale(1.3);
+  box-shadow:0 0 10px rgba(255,77,109,0.6);
+}
+
+.progress-dot.completed{
+  background:#4caf50;
+}
+
+p.question{
+  font-weight:500;
+  margin-bottom:25px;
+  font-size:1.2rem;
+  color:#ff4d6d;
+  line-height:1.6;
+  min-height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+button{
+  margin:8px 4px;
+  padding:14px 24px;
+  border:2px solid transparent;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.3s;
+  font-size:0.95rem;
+  box-shadow:0 5px 20px rgba(255,77,109,0.3);
+  min-width:120px;
+}
+
+button:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 10px 30px rgba(255,77,109,0.5);
+  background:#ff3355;
+}
+
+button:active{
+  transform:translateY(-1px) scale(1.02);
+}
+
+button:disabled{
+  opacity:0.6;
+  cursor:not-allowed;
+  transform:none !important;
+}
+
+#buttons{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  max-width:100%;
+}
+
+.score-tracker{
+  background:rgba(255,255,255,0.5);
+  padding:10px 20px;
+  border-radius:15px;
+  margin-bottom:20px;
+  font-weight:600;
+  color:#ff4d6d;
+  font-size:1rem;
+}
+
+.timer{
+  position:absolute;
+  top:15px;
+  right:20px;
+  background:rgba(255,255,255,0.6);
+  padding:8px 15px;
+  border-radius:20px;
+  font-weight:600;
+  color:#ff4d6d;
+  font-size:0.9rem;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  display:none;
+}
+
+#result{
+  margin-top:25px;
+  font-weight:600;
+  font-size:1.15rem;
+  color:#ff4d6d;
+  background:rgba(255,255,255,0.6);
+  padding:15px 20px;
+  border-radius:15px;
+  min-height:50px;
+  animation:fadeIn 0.5s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.heart{
+  position:fixed;
+  font-size:25px;
+  animation:float 7s linear infinite;
+  pointer-events:none;
+  opacity:0.7;
+  z-index:1;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh) rotate(0deg);opacity:0.7;}
+  to{transform:translateY(-100px) rotate(360deg);opacity:0;}
+}
+
+#finalMessage{
+  display:none;
+  margin-top:20px;
+  font-size:1.1rem;
+  font-weight:500;
+  color:#ff4d6d;
+  background:rgba(255,255,255,0.7);
+  padding:25px 20px;
+  border-radius:20px;
+  animation:fadeIn 1s ease;
+  line-height:1.6;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.answer-key{
+  background:rgba(255,255,255,0.5);
+  padding:15px;
+  border-radius:15px;
+  margin-top:15px;
+  text-align:left;
+  font-size:0.9rem;
+  line-height:1.5;
+  max-height:250px;
+  overflow-y:auto;
+}
+
+.answer-key h3{
+  text-align:center;
+  margin-bottom:10px;
+  font-size:1rem;
+}
+
+.answer-item{
+  margin-bottom:8px;
+  padding:6px 8px;
+  background:rgba(255,255,255,0.3);
+  border-radius:8px;
+  font-size:0.85rem;
+}
+
+#startScreen{
+  text-align:center;
+}
+
+#startScreen p{
+  font-size:1.1rem;
+  color:#ff4d6d;
+  margin-bottom:25px;
+  line-height:1.7;
+}
+
+.start-btn{
+  font-size:1.1rem;
+  padding:16px 40px;
+  min-width:200px;
+}
+
+@media(max-width:600px){
+  body{padding:15px;}
+  .card{padding:25px 18px;max-height:92vh;}
+  h2{font-size:1.7rem;margin-bottom:12px;}
+  p.question{font-size:1rem;min-height:45px;margin-bottom:20px;}
+  button{padding:10px 16px;font-size:0.85rem;margin:4px 2px;min-width:90px;}
+  #result{font-size:0.95rem;padding:10px 12px;margin-top:20px;}
+  #finalMessage{font-size:0.95rem;padding:20px 15px;margin-top:15px;line-height:1.5;}
+  .timer{top:8px;right:12px;font-size:0.8rem;padding:5px 10px;}
+  .score-tracker{font-size:0.9rem;padding:8px 12px;margin-bottom:15px;}
+  .answer-key{font-size:0.85rem;padding:12px;margin-top:12px;max-height:200px;}
+  .answer-key h3{font-size:0.95rem;margin-bottom:8px;}
+  .answer-item{font-size:0.8rem;padding:5px 6px;margin-bottom:6px;}
+  .progress{gap:6px;margin-bottom:20px;}
+  .progress-dot{width:10px;height:10px;}
+  #startScreen p{font-size:1rem;}
+  .start-btn{font-size:1rem;padding:14px 32px;min-width:180px;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="timer" id="timer">Time: 0s</div>
+  <h2>How Well Do You Know Me? ❤️</h2>
+  
+  <div id="startScreen">
+    <p>Ready to test how well you know me?<br><br>You'll answer 6 questions about us.<br>Your time and score will be tracked!<br><br>Good luck! 💖</p>
+    <button class="start-btn" onclick="startQuiz()">Start Quiz ✨</button>
+  </div>
+  
+  <div class="score-tracker" id="scoreTracker" style="display:none;">Score: 0 / 6</div>
+  <div class="progress" id="progress" style="display:none;"></div>
+  <p class="question" id="questionText" style="display:none;"></p>
+  <div id="buttons"></div>
+  <p id="result"></p>
+  <p id="finalMessage"></p>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Where did we first meet?",
+    options: ["At school", "Online", "At a party", "Through friends"],
+    answer: 0,
+    message: "Correct! You remember that special moment 💖"
+  },
+  {
+    text: "What's my favorite color?",
+    options: ["Blue", "Pink", "Purple", "Red"],
+    answer: 1,
+    message: "Yes! You know my favorite perfectly 🌸"
+  },
+  {
+    text: "Which food makes me happiest?",
+    options: ["Pizza", "Chocolate", "Ice cream", "Pasta"],
+    answer: 1,
+    message: "Sweet choice! You know me so well 🍫"
+  },
+  {
+    text: "What's a quiet thing I always do?",
+    options: ["Smile at little things", "Forget plans", "Hum songs", "Check my phone"],
+    answer: 0,
+    message: "Exactly! That little habit always makes me smile 😊"
+  },
+  {
+    text: "What's my dream date?",
+    options: ["Beach sunset", "Movie night", "Fancy dinner", "Stargazing"],
+    answer: 3,
+    message: "Perfect! You know what makes my heart flutter ✨"
+  },
+  {
+    text: "What song reminds you of us?",
+    options: ["Love songs", "Pop hits", "Our special song", "Any song"],
+    answer: 2,
+    message: "Yes! That song always brings back memories 🎵"
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let startTime;
+let timerInterval;
+let quizStarted = false;
+
+const questionText = document.getElementById("questionText");
+const buttonsDiv = document.getElementById("buttons");
+const result = document.getElementById("result");
+const finalMessage = document.getElementById("finalMessage");
+const progressDiv = document.getElementById("progress");
+const scoreTracker = document.getElementById("scoreTracker");
+const timerEl = document.getElementById("timer");
+const startScreen = document.getElementById("startScreen");
+
+function startQuiz(){
+  startScreen.style.display = "none";
+  scoreTracker.style.display = "block";
+  progressDiv.style.display = "flex";
+  questionText.style.display = "flex";
+  timerEl.style.display = "block";
+  quizStarted = true;
+  startTime = Date.now();
+  initProgress();
+  showQuestion();
+  updateScore();
+  startTimer();
+}
+
+function initProgress(){
+  progressDiv.innerHTML = "";
+  questions.forEach((_, index) => {
+    const dot = document.createElement("div");
+    dot.className = "progress-dot";
+    dot.id = `dot${index}`;
+    progressDiv.appendChild(dot);
+  });
+}
+
+function updateProgress(){
+  questions.forEach((_, index) => {
+    const dot = document.getElementById(`dot${index}`);
+    if(index < currentQuestion){
+      dot.className = "progress-dot completed";
+    } else if(index === currentQuestion){
+      dot.className = "progress-dot active";
+    } else {
+      dot.className = "progress-dot";
+    }
+  });
+}
+
+function updateScore(){
+  scoreTracker.innerText = `Score: ${score} / ${questions.length}`;
+}
+
+function startTimer(){
+  timerInterval = setInterval(()=>{
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    timerEl.innerText = `Time: ${elapsed}s`;
+  }, 1000);
+}
+
+function stopTimer(){
+  clearInterval(timerInterval);
+  const totalTime = Math.floor((Date.now() - startTime) / 1000);
+  return totalTime;
+}
+
+function showQuestion(){
+  const q = questions[currentQuestion];
+  questionText.innerText = q.text;
+  buttonsDiv.innerHTML = "";
+  result.innerText = "";
+  updateProgress();
+  
+  q.options.forEach((option, index)=>{
+    const btn = document.createElement("button");
+    btn.innerText = option;
+    btn.onclick = ()=>answer(index===q.answer);
+    buttonsDiv.appendChild(btn);
+  });
+}
+
+function answer(correct){
+  const buttons = buttonsDiv.querySelectorAll("button");
+  buttons.forEach(btn => btn.disabled = true);
+  
+  if(correct){
+    result.innerText = questions[currentQuestion].message;
+    score++;
+    updateScore();
+    createHeartBurst();
+  } else {
+    result.innerText = "Oops! Still, you win my heart ❤️";
+    createHeart();
+  }
+  
+  currentQuestion++;
+  
+  if(currentQuestion < questions.length){
+    setTimeout(()=>{
+      showQuestion();
+    },2000);
+  } else {
+    const totalTime = stopTimer();
+    setTimeout(()=>{
+      questionText.style.display="none";
+      buttonsDiv.style.display="none";
+      result.style.display="none";
+      progressDiv.style.display="none";
+      scoreTracker.style.display="none";
+      timerEl.style.display="none";
+      finalMessage.style.display="block";
+      
+      let performance = "";
+      if(score === questions.length) performance = "Perfect score! You're amazing! 🎉";
+      else if(score >= questions.length * 0.7) performance = "Great job! You know me well! 💖";
+      else performance = "You tried your best and that's what matters! 💕";
+      
+      let answerKeyHTML = '<div class="answer-key"><h3>📝 Answer Key</h3>';
+      questions.forEach((q, i) => {
+        answerKeyHTML += `<div class="answer-item"><strong>Q${i+1}:</strong> ${q.text.substring(0,30)}${q.text.length>30?'...':''}<br><strong>A:</strong> ${q.options[q.answer]}</div>`;
+      });
+      answerKeyHTML += '</div>';
+      
+      finalMessage.innerHTML = `🎉 Quiz Complete!<br><br>Score: ${score} / ${questions.length}<br>Time: ${totalTime} seconds<br><br>${performance}<br><br>${answerKeyHTML}`;
+      createHeartBurst();
+    },2000);
+  }
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = ['💖','💕','💗','💓','💝'][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+25)+"px";
+  heart.style.animationDuration = (Math.random()*3+5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+
+function createHeartBurst(){
+  for(let i=0; i<10; i++){
+    setTimeout(createHeart, i*100);
+  }
+}
+</script>
+
+</body>
+</html>
